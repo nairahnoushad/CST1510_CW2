@@ -4,6 +4,8 @@ main.py - Week 11: the home page. Register and log in here.
 Run it:  streamlit run main.py
 """
 
+from pathlib import Path
+from app_model.records import load_csv
 import streamlit as st
 
 from app_model.db import connect_database
@@ -16,6 +18,14 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+
+table_exists = conn.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+).fetchone()
+
+if table_exists is None:
+    csv_file = Path(__file__).parent / "DATA" / "raw.csv"
+    load_csv(conn, csv_file)
 
 st.title("CST1510 Data App")
 
