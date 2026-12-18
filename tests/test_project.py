@@ -114,3 +114,7 @@ def test_ask_ai_sends_the_question_and_returns_the_answer():
 
 def test_ask_ai_without_a_key_does_not_crash():
     assert "No API key" in ask_ai("hi", pd.DataFrame({"x": [1]}))
+
+def test_empty_username_is_refused(tmp_path):
+    conn = make_db(tmp_path)
+    assert register_user(conn, "", "longenough1")[0] is False
