@@ -24,3 +24,7 @@ To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/se
 | `load_data.py` | copies it into the database |
 | `main.py`, `pages/` | the Streamlit app |
 | `app_model/` | the code: database, users, data, login state, AI |
+
+## Deployed App
+
+[Open CST1510 Data App](https://cst1510cw2-fzdcqsi2ve7blmh6qbuhqr.streamlit.app/)
